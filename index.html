@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> SJ
+    </title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* TROQUE PELO NOME DA SUA IMAGEM */
+            background-image:
+                linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)),
+                url("fundo-listras.webp");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+            color: white;
+        }
+
+        .caixa-senha {
+            width: 100%;
+            max-width: 350px;
+            padding: 30px 25px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 27px;
+            font-weight: 400;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .subtitulo {
+            font-size: 15px;
+            margin-bottom: 35px;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        /* BOLINHAS DA SENHA */
+
+        .indicadores {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 38px;
+        }
+
+        .bolinha {
+            width: 11px;
+            height: 11px;
+            border: 1px solid white;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        .bolinha.preenchida {
+            background: white;
+        }
+
+        /* TECLADO */
+
+        .teclado {
+            display: grid;
+            grid-template-columns: repeat(3, 75px);
+            justify-content: center;
+            gap: 14px 17px;
+        }
+
+        .tecla {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.8);
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(8px);
+
+            color: white;
+            font-size: 29px;
+            font-weight: 300;
+
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tecla:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .tecla:active {
+            background: rgba(255,255,255,0.5);
+            transform: scale(0.92);
+        }
+
+        .tecla-especial {
+            border: none;
+            background: transparent;
+            font-size: 14px;
+        }
+
+        .confirmar {
+            margin-top: 28px;
+            padding: 12px 30px;
+            border: 1px solid rgba(255,255,255,0.8);
+            border-radius: 25px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .confirmar:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        #erro {
+            display: none;
+            margin-top: 18px;
+            font-size: 14px;
+            text-shadow: 0 2px 5px black;
+        }
+
+        @media(max-width: 400px) {
+            .teclado {
+                gap: 12px 12px;
+            }
+
+            .tecla {
+                width: 70px;
+                height: 70px;
+            }
+        }
+
+        .aviso-tela {
+            margin-top: 35px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.75);
+            text-align: center;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+            max-width: 310px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="caixa-senha">
+
+        <h1>Senha</h1>
+        <p class="subtitulo">nossa data + seu aniversário</p>
+
+        <div class="indicadores">
+            <span class="bolinha"></span>
+            <span class="bolinha"></span>
+            <span class="bolinha"></span>
+            <span class="bolinha"></span>
+            <span class="bolinha"></span>
+            <span class="bolinha"></span>
+            <span class="bolinha"></span>
+            <span class="bolinha"></span>
+        </div>
+
+        <div class="teclado">
+
+            <button class="tecla" onclick="digitar('1')">1</button>
+            <button class="tecla" onclick="digitar('2')">2</button>
+            <button class="tecla" onclick="digitar('3')">3</button>
+
+            <button class="tecla" onclick="digitar('4')">4</button>
+            <button class="tecla" onclick="digitar('5')">5</button>
+            <button class="tecla" onclick="digitar('6')">6</button>
+
+            <button class="tecla" onclick="digitar('7')">7</button>
+            <button class="tecla" onclick="digitar('8')">8</button>
+            <button class="tecla" onclick="digitar('9')">9</button>
+
+            <button class="tecla tecla-especial" onclick="apagar()">Apagar</button>
+            <button class="tecla" onclick="digitar('0')">0</button>
+            <button class="tecla tecla-especial" onclick="limpar()">Limpar</button>
+
+        </div>
+
+        <button class="confirmar" onclick="verificarSenha()">
+            Confirmar
+        </button>
+
+        <div id="erro">Senha incorreta. Tente novamente (Dia + Mês + Dia + Mês)</div>
+
+        <div class="aviso-tela">
+            Este projeto foi otimizado para telas de computadores
+            e iPads na horizontal.
+            <br>
+            Recomendamos virar o iPad para uma melhor experiência ♡
+        </div>
+
+    </div>
+
+    <script>
+        const senhaCorreta = "06060507";
+        let senhaDigitada = "";
+
+        function digitar(numero) {
+            if (senhaDigitada.length >= 8) return;
+
+            senhaDigitada += numero;
+            atualizarIndicadores();
+
+            document.getElementById("erro").style.display = "none";
+        }
+
+        function apagar() {
+            senhaDigitada = senhaDigitada.slice(0, -1);
+            atualizarIndicadores();
+        }
+
+        function limpar() {
+            senhaDigitada = "";
+            atualizarIndicadores();
+        }
+
+        function atualizarIndicadores() {
+            const bolinhas = document.querySelectorAll(".bolinha");
+
+            bolinhas.forEach((bolinha, index) => {
+                bolinha.classList.toggle(
+                    "preenchida",
+                    index < senhaDigitada.length
+                );
+            });
+        }
+
+        function verificarSenha() {
+            if (senhaDigitada === senhaCorreta) {
+                window.location.href = "presente.html";
+            } else {
+                document.getElementById("erro").style.display = "block";
+                senhaDigitada = "";
+                atualizarIndicadores();
+            }
+        }
+    </script>
+
+</body>
+</html>

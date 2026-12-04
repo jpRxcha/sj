@@ -1,0 +1,1378 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* ABERTURA */
+
+#abertura {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    position: relative;
+    overflow: hidden;
+    background: black;
+}
+
+#telaFoto {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+#telaFoto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.texto-inicial {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+    background: transparent;
+}
+
+.texto-inicial h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.texto-inicial p {
+    font-size: 16px;
+}
+
+/* VÍDEO */
+
+#videoIntro {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+/* CONTEÚDO */
+
+
+/* CONTEÚDO / ANNIVERSARY */
+
+#conteudo {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background-image: url("foto-voces.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    text-align: center;
+    color: white;
+}
+
+/* CAMADA AVERMELHADA */
+
+#conteudo .overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background: rgba(75, 0, 15, 0.30);
+}
+
+/* TEXTOS */
+
+.anniversary-text {
+    position: relative;
+    z-index: 1;
+
+    padding: 25px;
+    width: 100%;
+
+    animation: aparecer 2s ease forwards;
+}
+
+.anniversary-text h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 11vw, 115px);
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.anniversary-text h2 {
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+.anniversary-text p {
+    font-size: clamp(18px, 3vw, 25px);
+    letter-spacing: 2px;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#conteudo h1 {
+    margin-bottom: 25px;
+}
+
+
+/* ANIMAÇÃO DOS TEXTOS */
+
+.anniversary-text h1 {
+    opacity: 0;
+    animation: surgir 7.8s ease forwards;
+    animation-delay: 7.5s;
+}
+
+.anniversary-text h2 {
+    opacity: 0;
+    animation: surgir 8.5s ease forwards;
+    animation-delay: 8.8s;
+}
+
+.anniversary-text p {
+    opacity: 0;
+    animation: surgir 9.0s ease forwards;
+    animation-delay: 9s;
+}
+
+@keyframes surgir {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+#conteudo {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+
+    background:
+        radial-gradient(ellipse at 15% 20%, #e4f4ff, transparent 55%),
+        radial-gradient(ellipse at 85% 75%, #ffe5f0, transparent 55%),
+        radial-gradient(ellipse at 70% 10%, #f8faff, transparent 50%),
+        linear-gradient(135deg, #eaf7ff, #fff0f5, #e9f5ff);
+}
+
+
+.contador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+    padding: 0 15px;
+}
+
+.tempo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 105px;
+    height: 95px;
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(235, 247, 255, 0.75),
+        rgba(255, 230, 241, 0.75)
+    );
+
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 15px rgba(255, 220, 235, 0.2);
+
+    color: #9b657c;
+}
+
+.tempo span {
+    font-size: 30px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.tempo small {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+    .contador {
+        gap: 8px;
+    }
+
+    .tempo {
+        width: 85px;
+        height: 80px;
+    }
+
+    .tempo span {
+        font-size: 24px;
+    }
+
+    .tempo small {
+        font-size: 9px;
+    }
+}
+
+
+/* PRIMEIRA TELA: FOTO */
+
+#conteudo {
+    min-height: 100vh;
+    min-height: 100dvh;
+    position: relative;
+    isolation: isolate;
+    background-image: url("fotojsprincipal.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* SEGUNDA E TERCEIRA TELAS: CONTADORES */
+
+#contadores {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    padding: 100px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 150px;
+
+    background:
+        radial-gradient(ellipse at 15% 20%, #e4f4ff, transparent 55%),
+        radial-gradient(ellipse at 85% 75%, #ffe5f0, transparent 55%),
+        radial-gradient(ellipse at 70% 10%, #f8faff, transparent 50%),
+        linear-gradient(135deg, #eaf7ff, #fff0f5, #e9f5ff);
+}
+
+.bloco-contador {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.bloco-contador h2 {
+    font-family: 'inter', cursive;
+    font-size: clamp(38px, 6vw, 58px);
+    font-weight: 400;
+    color: #a66f89;
+    margin-bottom: 35px;
+}
+
+.contador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    width: 100%;
+}
+
+.tempo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 110px;
+    height: 100px;
+
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 18px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(235,247,255,0.8),
+        rgba(255,230,241,0.8)
+    );
+
+    backdrop-filter: blur(8px);
+    box-shadow: 0 5px 20px rgba(180,140,160,0.12);
+
+    color: #9b657c;
+}
+
+.tempo span {
+    font-size: 30px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.tempo small {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+.data-contador {
+    margin-top: 25px;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #a77a91;
+}
+
+.segundo-contador {
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    #contadores {
+        padding: 80px 12px;
+        gap: 120px;
+    }
+
+    .contador {
+        gap: 12px;
+    }
+
+    .tempo {
+        width: 95px;
+        height: 85px;
+    }
+
+    .tempo span {
+        font-size: 25px;
+    }
+}
+
+/* ===== PÁGINA DA NOSSA MÚSICA ===== */
+
+
+/* ========================================
+   PÁGINA: A NOSSA MÚSICA
+======================================== */
+
+#nossa-musica {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 55px 35px 80px;
+    overflow: hidden;
+
+    background-image: url("fundo\ listrado\ verde.jpg");
+    background-repeat: repeat;
+    background-size: auto;
+    background-position: top left;
+
+    color: #982b50;
+}
+/* ========================================
+   TÍTULO
+======================================== */
+
+.musica-cabecalho {
+    position: relative;
+    z-index: 5;
+
+    width: 100%;
+    max-width: 1250px;
+
+    margin: 0 auto 20px;
+}
+
+.musica-cabecalho h1 {
+    font-family: Arial, sans-serif;
+    font-size: clamp(32px, 4vw, 54px);
+    font-weight: 900;
+    letter-spacing: -1px;
+
+    color: #a32650;
+    margin: 0;
+}
+
+.musica-cabecalho p {
+    margin-top: 6px;
+
+    font-size: clamp(13px, 1.5vw, 17px);
+    font-style: italic;
+
+    color: #a32650;
+}
+
+/* ========================================
+   ORGANIZAÇÃO PRINCIPAL
+======================================== */
+
+.musica-layout {
+    position: relative;
+
+    width: 100%;
+    max-width: 1250px;
+    min-height: 650px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-areas:
+        "fotos vinil spotify";
+
+    grid-template-columns:
+        240px
+        minmax(400px, 560px)
+        minmax(260px, 330px);
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 0;
+}
+
+/* ========================================
+   COLUNA DE FOTOS — ESQUERDA
+======================================== */
+
+.fotos-coluna {
+    grid-area: fotos;
+
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-right: -35px;
+}
+
+.fotos-coluna img {
+    display: block;
+
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+
+    object-fit: contain;
+}
+
+/* ========================================
+   VINIL — CENTRO
+======================================== */
+
+.vinil-area {
+    grid-area: vinil;
+
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.vinil-area img {
+    display: block;
+
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+
+    object-fit: contain;
+}
+
+/* ========================================
+   SPOTIFY — DIREITA
+======================================== */
+
+.spotify-area {
+    grid-area: spotify;
+
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    padding-top: 55px;
+    margin-left: 15px;
+}
+
+.spotify-player {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+
+    border-radius: 14px;
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(70, 40, 20, 0.15);
+}
+
+.spotify-player iframe {
+    display: block;
+
+    width: 100%;
+    height: 152px;
+
+    border: none;
+}
+
+/* ========================================
+   FLOR — SOBRE O SPOTIFY
+======================================== */
+
+.flor-musica {
+    position: absolute;
+    z-index: 4;
+
+    width: 155px;
+    height: auto;
+
+    object-fit: contain;
+
+    top: -35px;
+    left: -25px;
+
+    pointer-events: none;
+}
+
+/* ========================================
+   TABLETS E CELULARES
+======================================== */
+
+@media (max-width: 900px) {
+
+    #nossa-musica {
+        padding: 40px 20px 70px;
+    }
+
+    .musica-cabecalho {
+        margin-bottom: 35px;
+    }
+
+    .musica-layout {
+        min-height: auto;
+
+        display: grid;
+
+        grid-template-areas:
+            "vinil"
+            "fotos"
+            "spotify";
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 45px;
+    }
+
+    .vinil-area img {
+        max-width: 420px;
+    }
+
+    .fotos-coluna {
+        margin-right: 0;
+    }
+
+    .fotos-coluna img {
+        max-width: 260px;
+    }
+
+    .spotify-area {
+        max-width: 400px;
+
+        margin: 0 auto;
+        padding-top: 55px;
+    }
+
+    .flor-musica {
+        width: 125px;
+
+        top: -35px;
+        left: -10px;
+    }
+}
+
+/* ========================================
+   CELULARES PEQUENOS
+======================================== */
+
+@media (max-width: 400px) {
+
+    #nossa-musica {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .vinil-area img {
+        max-width: 100%;
+    }
+
+    .fotos-coluna img {
+        max-width: 230px;
+    }
+
+    .spotify-area {
+        width: 100%;
+    }
+
+    .flor-musica {
+        width: 110px;
+    }
+}
+/* SEÇÃO DAS NOSSAS FOTOS */
+
+#nossas-fotos {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 65px 40px 100px;
+    overflow: hidden;
+
+    background-image: url("fundo\ couro.jpg");
+    background-repeat: repeat;
+    background-position: center;
+    background-size: auto;
+}
+
+/* TÍTULO */
+
+.titulo-polaroid {
+    text-align: center;
+    font-family: 'times', cursive;
+    font-size: clamp(38px, 5vw, 65px);
+    color: #f5e6d2;
+    margin-bottom: 65px;
+    text-shadow: 2px 3px 5px rgba(0,0,0,0.4);
+}
+
+/* GALERIA */
+
+.polaroid-galeria {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 65px 35px;
+
+    justify-items: center;
+    align-items: center;
+}
+
+/* MOLDURA POLAROID */
+
+.polaroid {
+    width: 100%;
+    max-width: 225px;
+    aspect-ratio: 0.76;
+
+    background: #fffdf7;
+    padding: 12px;
+    padding-bottom: 48px;
+
+    box-shadow:
+        0 8px 18px rgba(0,0,0,0.35),
+        2px 3px 5px rgba(0,0,0,0.2);
+
+    transition: transform 0.3s ease;
+}
+
+/* FOTO DENTRO DA POLAROID */
+
+.polaroid img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* INCLINAÇÕES DAS FOTOS */
+
+.polaroid:nth-child(1) {
+    transform: rotate(-7deg);
+}
+
+.polaroid:nth-child(2) {
+    transform: rotate(5deg);
+}
+
+.polaroid:nth-child(3) {
+    transform: rotate(-4deg);
+}
+
+.polaroid:nth-child(4) {
+    transform: rotate(8deg);
+}
+
+.polaroid:nth-child(5) {
+    transform: rotate(6deg);
+}
+
+.polaroid:nth-child(6) {
+    transform: rotate(-8deg);
+}
+
+.polaroid:nth-child(7) {
+    transform: rotate(4deg);
+}
+
+.polaroid:nth-child(8) {
+    transform: rotate(-5deg);
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.08);
+    z-index: 5;
+}
+
+/* CELULAR E TELAS MENORES */
+
+@media (max-width: 800px) {
+    #nossas-fotos {
+        padding: 45px 20px 75px;
+    }
+
+    .polaroid-galeria {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 45px 20px;
+    }
+
+    .polaroid {
+        max-width: 190px;
+    }
+}
+
+@media (max-width: 400px) {
+    .polaroid {
+        max-width: 155px;
+        padding: 8px;
+        padding-bottom: 35px;
+    }
+
+    .polaroid-galeria {
+        gap: 35px 12px;
+    }
+}
+
+#nossas-fotos {
+    position: relative;
+    isolation: isolate;
+}
+
+#nossas-fotos::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* FOTO E BOTÃO DA FAMÍLIA */
+
+.foto-familia-area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 110px auto 60px;
+    padding: 0 20px;
+}
+
+.familia-com-botao {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+}
+
+/* MOLDURA */
+
+.moldura-familia {
+    width: 100%;
+    padding: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #d6b36a,
+        #79552d,
+        #e5c98b,
+        #79552d,
+        #c5a05d
+    );
+
+    border: 3px solid #49331e;
+
+    box-shadow:
+        0 0 0 5px #b18a4d,
+        0 0 0 8px #49331e,
+        0 15px 35px rgba(0,0,0,0.6);
+}
+
+.foto-familia {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 4px solid #49331e;
+}
+
+.foto-familia img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* BOTÃO NA LATERAL DA MOLDURA */
+
+.botao-surpresa {
+    position: absolute;
+    right: -65px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+    border: 2px solid #d6b36a;
+
+    background: #49331e;
+    color: #f5e6c8;
+
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+.botao-surpresa:hover {
+    transform: translateY(-50%) scale(1.12);
+    background: #76502d;
+}
+
+/* MENSAGEM */
+
+#mensagem-surpresa {
+    position: absolute;
+    right: -65px;
+    top: calc(50% + 38px);
+
+    width: max-content;
+    max-width: 240px;
+
+    background: #f5e6d2;
+    color: #49331e;
+
+    padding: 13px 17px;
+    border-radius: 8px;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 23px;
+    text-align: center;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 10;
+}
+
+#mensagem-surpresa.visivel {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* LEGENDA DA OBRA */
+
+.legenda-familia {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 28px auto 0;
+    padding-left: 5px;
+
+    color: #f5e6d2;
+    font-family: 'inter', cursive;
+    font-size: 25px;
+    text-align: left;
+
+    text-shadow: 2px 3px 5px rgba(0,0,0,0.6);
+}
+
+/* CELULAR */
+
+@media (max-width: 950px) {
+    .familia-com-botao {
+        width: calc(100% - 55px);
+        margin-left: -25px;
+    }
+
+    .botao-surpresa {
+        right: -55px;
+    }
+
+    #mensagem-surpresa {
+        right: -55px;
+        max-width: 190px;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .foto-familia-area {
+        margin-top: 75px;
+    }
+
+    .moldura-familia {
+        padding: 10px;
+    }
+
+    .legenda-familia {
+        font-size: 35px;
+        margin-top: 28px;
+    }
+}
+
+/* SEÇÃO DA CARTA */
+
+#carta-final {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 100vh;
+    padding: 80px 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)
+        ),
+        url("fundo-carta.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* CONTEÚDO CENTRAL */
+
+.carta-conteudo {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ENVELOPE */
+
+.envelope-botao {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    opacity: 1;
+    transform: scale(1);
+
+    transition:
+        opacity 1.3s ease,
+        transform 1.3s ease;
+}
+
+.envelope-botao img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.45));
+}
+
+.envelope-botao:hover {
+    transform: scale(1.04);
+}
+
+/* ENVELOPE DESAPARECENDO */
+
+.envelope-botao.sumindo {
+    opacity: 0;
+    transform: scale(0.85);
+    pointer-events: none;
+}
+
+/* CARTA APARECENDO */
+
+.carta-aberta {
+    position: absolute;
+
+    width: 100%;
+    max-width: 750px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(25px);
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease,
+        visibility 2s;
+}
+
+.carta-aberta.visivel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* PAPEL DA CARTA */
+
+.papel-carta {
+    width: 100%;
+    min-height: 500px;
+
+    padding: 65px 60px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff8e9,
+            #f0dfc2
+        );
+
+    color: #49331e;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.45),
+        inset 0 0 25px rgba(130,90,40,0.12);
+
+    border: 1px solid #d2bd96;
+}
+
+.papel-carta h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.papel-carta p {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+    #carta-final {
+        padding: 50px 20px;
+    }
+
+    .envelope-botao {
+        max-width: 340px;
+    }
+
+    .papel-carta {
+        min-height: 420px;
+        padding: 40px 25px;
+    }
+
+    .papel-carta h2 {
+        font-size: 37px;
+    }
+
+    .papel-carta p {
+        font-size: 16px;
+    }
+}
+
+/* MINI ENVELOPE NO CANTO INFERIOR ESQUERDO */
+
+.envelope-miniatura {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+
+    width: 65px;
+    height: 65px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+    z-index: 20;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.8);
+
+    transition: 0.4s ease;
+}
+
+.envelope-miniatura img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+}
+
+.envelope-miniatura.visivel {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.envelope-miniatura:hover {
+    transform: scale(1.12);
+}
+
+@media (max-width: 600px) {
+    .envelope-miniatura {
+        width: 52px;
+        height: 52px;
+        bottom: 15px;
+        left: 15px;
+    }
+}
+
+/* SEÇÃO DOS MOMENTOS ESPECIAIS */
+
+#momentos-especiais {
+    width: 100%;
+    min-height: 100vh;
+    padding: 100px 8%;
+
+    background-image: url("fundo\ vermelho\ rubi.png");
+    background-repeat: repeat;
+    background-size: auto;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.momentos-container {
+    width: 100%;
+    max-width: 1100px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 65px 55px;
+}
+
+.momento {
+    width: 100%;
+    text-align: center;
+}
+
+.momento img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+
+    border: 10px solid #fffaf0;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+
+    transition: transform 0.3s ease;
+}
+
+.momento img:hover {
+    transform: scale(1.035);
+}
+
+.momento p {
+    margin-top: 18px;
+    color: #fff8e9;
+    font-family: 'indie flower', cursive;
+    font-size: 34px;
+    text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.65);
+}
+
+/* CELULAR */
+
+@media (max-width: 650px) {
+    #momentos-especiais {
+        padding: 65px 7%;
+    }
+
+    .momentos-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .momento p {
+        font-size: 29px;
+    }
+}
+
+.momento:first-child img {
+    object-position: center top;
+}
+
+#momentos-especiais {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.finalizacao {
+    position: relative;
+    width: 100%;
+    margin-top: 120px;
+    text-align: center;
+}
+
+.eu-te-amo {
+    display: block;
+    font-family: 'roboto', cursive;
+    font-size: 38px;
+    color: rgba(255, 248, 233, 0.9);
+}
+
+.mais {
+    position: absolute;
+    left: calc(50% + 95px);
+    top: 12px;
+    font-family: 'roboto', cursive;
+    font-size: 22px;
+    color: rgba(255, 248, 233, 0.116);
+}
+
+@media (max-width: 650px) {
+    .finalizacao {
+        margin-top: 80px;
+    }
+
+    .eu-te-amo {
+        font-size: 32px;
+    }
+
+    .mais {
+        left: calc(50% + 78px);
+        top: 10px;
+        font-size: 19px;
+    }
+}
+
+/* RODAPÉ */
+
+#rodape {
+    width: 100%;
+    min-height: 100px;
+    padding: 30px 20px;
+
+    background-color: #f3e6d2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#rodape p {
+    margin: 0;
+    color: #806b58;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+#rodape span {
+    color: #c3a98b;
+    margin: 0 7px;
+}
+
+@media (max-width: 600px) {
+    #rodape p {
+        font-size: 13px;
+        line-height: 2.3;
+    }
+}
